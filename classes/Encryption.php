@@ -411,7 +411,7 @@ class Encryption
         $decryptedKey = null;
         $result = openssl_private_decrypt($encryptedKey, $decryptedKey, $privateKey);
         if ($result === false) {
-            throw new \Exception('Cannot decrypt key)!');
+            throw new \Exception('Cannot decrypt key (' . openssl_error_string() . ')!');
         }
         $this->_decryptFile($sourceFile, $destinationFile, $decryptedKey, $separatorIndex);
     }

@@ -131,11 +131,11 @@ class EncryptionTest extends BearFramework\AddonTests\PHPUnitTestCase
     /**
      * 
      */
-    public function testInvalidyDecrypt()
+    public function testInvalidDecrypt()
     {
         $app = $this->getApp();
-        $this->assertTrue($app->encryption->decrypt('123') === null);
-        $this->assertTrue($app->encryption->decryptWithPrivateKey('123', 'key') === null);
+        $this->assertTrue($app->encryption->decrypt('123123123123123123') === null);
+        $this->assertTrue($app->encryption->decryptWithPrivateKey('123123123123123123', 'key') === null);
     }
 
     /**
